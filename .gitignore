@@ -1,0 +1,21 @@
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local configuration
+.env
+
+# Local scan data
+devices.json
+*.db
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Test and cache files
+.pytest_cache/
+.coverage
