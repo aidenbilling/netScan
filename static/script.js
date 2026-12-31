@@ -1,34 +1,76 @@
-async function refreshStatus() {
+
+async function updateDashboard() {
+
     try {
+
         const response = await fetch("/api/status");
         const data = await response.json();
 
-        document.getElementById("status").textContent =
-            data.status;
+        if (!response.ok) {
+            throw new Error(data.message || "Network request failed");
+        }
 
-        document.getElementById("devices").textContent =
-            data.devices;
+        const network = data.network;
 
-        document.getElementById("clock").textContent =
-            data.time;
+        // Network configuration
+        document.getElementById("interface").textContent =
+            network.interface;
 
-    } catch (error) {
-        document.getElementById("status").textContent =
-            "OFFLINE";
+        document.getElementById("local-ip").textContent =
+            network.local_ip;
+
+        document.getElementById("subnet").textContent =
+            network.subnet;
+
+        document.getElementById("gateway").textContent =
+            network.gateway || "NOT AVAILABLE";
+
+
+        // Overview cards
+        document.getElementById("overview-ip").textContent =
+            network.local_ip;
+
+        document.getElementById("connection-status").textContent =
+            "CONNECTED";
+
+
+        // Network validation
+        const statusElement =
+            document.getElementById("network-status");
+
+        if (data.network_valid) {
+
+            statusElement.textContent = "NETWORK VALID";
+            statusElement.className = "valid";
+
+        } else {
+
+            statusElement.textContent = "NETWORK INVALID";
+            statusElement.className = "invalid";
+
+        }
+
     }
+
+    catch (error) {
+
+        console.error("Dashboard update failed:", error);
+
+        document.getElementById("connection-status").textContent =
+            "ERROR";
+
+        document.getElementById("network-status").textContent =
+            "CONNECTION ERROR";
+
+        document.getElementById("network-status").className =
+            "invalid";
+
+    }
+
 }
 
-function startScan() {
-    const message = document.getElementById("message");
-    const logs = document.getElementById("logs");
 
-    message.textContent = "SCANNER ENGINE NOT YET INSTALLED";
-
-    logs.innerHTML +=
-        "<p>> Scan requested</p>" +
-        "<p>> Awaiting scanner engine integration</p>";
-}
-
-refreshStatus();
-
-setInterval(refreshStatus, 2000);
+// Initialise dashboard
+document.addEventListener("DOMContentLoaded", () => {
+    updateDashboard();
+});

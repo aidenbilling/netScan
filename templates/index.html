@@ -1,86 +1,152 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>DEDSEC | Network Scanner</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEDSEC // NETWORK SCANNER</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">DEDSEC<span>.</span></div>
-        <div class="header-status">
+    <div class="background-grid"></div>
+
+    <header class="topbar">
+        <div class="logo">
+            <span class="logo-symbol">◈</span>
+            <span>DEDSEC</span>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
             SYSTEM ONLINE
         </div>
     </header>
 
-    <main>
+
+    <main class="dashboard">
 
         <section class="welcome">
-            <p class="eyebrow">NETWORK INTELLIGENCE SYSTEM</p>
-            <h1>NETWORK<br>OVERVIEW</h1>
-            <p class="subtitle">
-                Welcome to your local network command center.
-            </p>
-        </section>
+            <div class="eyebrow">DEDSEC NETWORK OPERATIONS // 001</div>
 
-        <section class="dashboard">
-
-            <div class="panel">
-                <p class="label">SCANNER STATUS</p>
-                <h2 id="status">CONNECTING...</h2>
-            </div>
-
-            <div class="panel">
-                <p class="label">DISCOVERED DEVICES</p>
-                <h2 id="devices">0</h2>
-            </div>
-
-            <div class="panel">
-                <p class="label">SYSTEM TIME</p>
-                <h2 id="clock">--:--:--</h2>
-            </div>
-
-        </section>
-
-        <section class="scanner">
-            <h2>NETWORK SCANNER</h2>
+            <h1>NETWORK <span>INTELLIGENCE</span></h1>
 
             <p>
-                Start a local network discovery session.
+                Local network reconnaissance and device monitoring interface.
             </p>
-
-            <button onclick="startScan()">
-                INITIALIZE SCANNER
-            </button>
-
-            <div id="message">
-                WAITING FOR COMMAND...
-            </div>
         </section>
 
-        <section class="terminal">
-            <h2>DEDSEC TERMINAL</h2>
-            <div id="logs">
-                <p>> DEDSEC interface initialized</p>
-                <p>> Waiting for scanner connection...</p>
+
+        <section class="overview-grid">
+
+            <div class="overview-card">
+                <span class="card-label">CONNECTION</span>
+                <h2 id="connection-status">CONNECTED</h2>
+                <span class="card-description">Local network interface</span>
             </div>
+
+            <div class="overview-card">
+                <span class="card-label">LOCAL IP</span>
+                <h2 id="overview-ip">LOADING...</h2>
+                <span class="card-description">Assigned IPv4 address</span>
+            </div>
+
+            <div class="overview-card">
+                <span class="card-label">DEVICE COUNT</span>
+                <h2>--</h2>
+                <span class="card-description">Discovery not yet enabled</span>
+            </div>
+
         </section>
+
+
+        <section class="panel network-panel">
+
+            <div class="panel-header">
+                <div>
+                    <div class="eyebrow">MODULE 01</div>
+                    <h2>NETWORK CONFIGURATION</h2>
+                </div>
+
+                <span class="panel-indicator">ACTIVE</span>
+            </div>
+
+            <div class="network-info">
+
+                <div class="info-item">
+                    <span>NETWORK INTERFACE</span>
+                    <p id="interface">LOADING...</p>
+                </div>
+
+                <div class="info-item">
+                    <span>LOCAL IP ADDRESS</span>
+                    <p id="local-ip">LOADING...</p>
+                </div>
+
+                <div class="info-item">
+                    <span>SUBNET</span>
+                    <p id="subnet">LOADING...</p>
+                </div>
+
+                <div class="info-item">
+                    <span>DEFAULT GATEWAY</span>
+                    <p id="gateway">LOADING...</p>
+                </div>
+
+            </div>
+
+            <div class="network-validation">
+                <div>
+                    <span class="validation-label">NETWORK VALIDATION</span>
+                    <p id="network-status">CHECKING NETWORK...</p>
+                </div>
+
+                <span class="validation-icon">◈</span>
+            </div>
+
+        </section>
+
+
+        <section class="panel scanner-panel">
+
+            <div class="panel-header">
+                <div>
+                    <div class="eyebrow">MODULE 02</div>
+                    <h2>DEVICE DISCOVERY</h2>
+                </div>
+
+                <span class="panel-indicator inactive">STANDBY</span>
+            </div>
+
+            <div class="scanner-content">
+
+                <div class="scanner-icon">⌁</div>
+
+                <h3>SCANNER ENGINE</h3>
+
+                <p>
+                    Network discovery functionality is currently under development.
+                    The scanner will use Nmap to identify devices on your local network.
+                </p>
+
+                <button id="scan-button" disabled>
+                    SCANNER NOT INSTALLED
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            <div>DEDSEC NETWORK SCANNER</div>
+            <div>LOCAL OPERATIONS // BUILD 001</div>
+        </footer>
 
     </main>
 
-    <footer>
-        DEDSEC NETWORK INTELLIGENCE // LOCAL MODE
-    </footer>
-
-    <script src="{{ url_for('static', filename='script.js') }}">
-    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>
 </html>
